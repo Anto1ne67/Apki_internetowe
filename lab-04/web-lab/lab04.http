@@ -1,0 +1,33 @@
+### 1. Zapisz nowy link (201)
+POST http://localhost:5173/api/links
+Content-Type: application/json
+
+{"title":"Dokumentacja SQLite","url":"https://sqlite.org/docs.html"}
+
+### 2. Odczytaj wszystkie linki (200)
+GET http://localhost:5173/api/links
+
+### 3. Odczytaj jeden link po ID (200)
+GET http://localhost:5173/api/links/1
+
+### 4. Edytuj link po ID (200)
+PUT http://localhost:5173/api/links/1
+Content-Type: application/json
+
+{"title":"SQLite Docs (edytowany)","url":"https://sqlite.org/docs.html"}
+
+### 5. Usuń link po ID (204)
+DELETE http://localhost:5173/api/links/3
+
+### 6. Policz linki w bazie (200)
+GET http://localhost:5173/api/links/count
+
+### 7. Wylosuj jeden link (200/404
+GET http://localhost:5173/api/links/random
+
+### 8. Polecane linki przez główną aplikację bez tokenu (200)
+GET http://localhost:5173/api/recommendations
+
+### 9. Polecane linki bezpośrednio z drugiej usługi z tokenem z .env (200)
+GET http://127.0.0.1:5174/api/recommendations
+Authorization: Bearer {{$dotenv CATALOG_TOKEN}}
